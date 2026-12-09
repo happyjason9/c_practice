@@ -18,25 +18,33 @@ int main(){
 
     // TODO 1: 宣告指標 current，一開始指向薪轉戶
     //   提示：int *current = ____;
+    int *current = &salary;
 
     // TODO 2: 從薪轉戶領 2000 元（只能用 current）
     //   提示：*current = ____ - 2000;   也可以用 -= 簡寫
+    *current = *current - 2000;
 
     // TODO 3: 切換到儲蓄戶
     //   提示：這一步要改的是 current 本身，所以左邊「不要」加 *
     //   current = ____;
+    current = &saving;
 
     // TODO 4: 把 10000 元存進儲蓄戶（只能用 current）
+    *current = *current + 10000;
 
     // TODO 5: 印出兩個帳戶的餘額，以及 current 目前指向的餘額
     //   printf("salary = %d, saving = %d, *current = %d\n", ____, ____, ____);
+    printf("salary = %d, saving = %d, *current = %d\n", salary, saving, *current);
 
     // 🤔 動手前先猜：
-    //   Q1. TODO 5 會印出什麼？
+    //   Q1. TODO 5 會印出什麼？ 
+    // A1. 28000
     //   Q2. 如果 TODO 3 不小心寫成 *current = &saving;，會發生什麼事？
     //       （提示：編譯看看有沒有警告，salary 會變成什麼）
+    // A2. 會有警告，salary會變成5000
     //   Q3. 加分題：再宣告一個指標 backup = current; 然後 *backup += 100;
     //       這 100 元會加到哪個帳戶？為什麼？
+    // A3. 會加到saving，因為最後current是指向saving
 
     return 0;
 }
