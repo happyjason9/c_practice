@@ -8,7 +8,14 @@
 // 回傳最高溫度，並透過指標告訴呼叫的人「最高溫在第幾格」（索引）。
 // TODO 1: 完成函式
 int find_max(const int *arr, int n, int *max_idx){
-
+    int reg = 0;
+    for(int i=0;i<n;i++){
+        if(reg < *(arr+i)){
+            *max_idx = i;
+            reg = *(arr+i);
+        }
+    }
+    return reg;
 }
 
 // ===== 題目 2：統計超標次數 =====
@@ -39,6 +46,9 @@ int main(){
 
     // TODO 4: 呼叫三個函式，印出以下結果：
     //   最高溫 35 度，在第 4 格
+    int idx = 0, max = 0;
+    max = find_max(temps, n, &idx);
+    printf("最高溫 %d 度，在第 %d 格\n", max, idx);
     //   超過 30 度（含）的有 3 筆
     //   反轉前：23 25 31 28 35 30 26
     //   反轉後：26 30 35 28 31 25 23

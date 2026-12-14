@@ -296,6 +296,7 @@ void *memcpy(void *dest, const void *src, size_t n);
 | 在函式裡 `printf` 結果，而不是 `return` | 呼叫的人無法用 `if` 判斷成功或失敗 | 函式 `return` 狀態碼，由 main 決定怎麼印 |
 | 只當輸入用的參數也傳指標 | `f(int *t, ...)` 但函式不會改 t，多此一舉 | 輸入傳值，只有要寫回的輸出參數才傳指標 |
 | 呼叫函式但沒接回傳值 | `swap(x, y);` 回傳值被丟掉，x、y 不會變 | 要寫 `x = f(...)` 接住回傳值 |
+| 同一行呼叫會改變數的函式，又讀那個變數 | `printf("%d %d", find_max(..., &idx), idx);` 印出 `idx = 0`：C **沒規定**參數的計算順序，gcc 先算了 `idx`，那時 find_max 還沒執行 | 拆成兩行：先 `int max = find_max(..., &idx);`，下一行再印 |
 | | | |
 
 ---
