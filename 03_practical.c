@@ -22,16 +22,31 @@ int find_max(const int *arr, int n, int *max_idx){
 // 回傳有幾筆溫度 >= limit。
 // 這題請用「移動指標」的方式走訪陣列。
 // TODO 2: 自己決定參數，完成函式
-int count_over(/* 參數 */){
-
+int count_over(const int *arr, int n, int limit){
+    int count = 0;
+    for(int i=0;i<n;i++){
+        if(limit <= *arr){
+            count++;
+        }
+        arr++;
+    }
+    return count;
 }
 
 // ===== 題目 3：資料反轉 =====
 // 把陣列「原地」反轉：{1, 2, 3, 4} → {4, 3, 2, 1}，不能另外開新陣列。
 // 提示：一個指標從頭、一個指標從尾，往中間走，每次交換（02 的 swap 可以拿來用）。
 // TODO 3: 自己決定參數，完成函式
-void reverse(/* 參數 */){
-
+void reverse(int *arr, int n){
+    int *front = arr;
+    int *end = arr + (n-1);
+    while(front < end){
+        int t = *end;
+        *end = *front;
+        *front = t;
+        front++;
+        end--;
+    }
 }
 
 // 印出陣列，方便你檢查結果（這個函式可以用 arr[i]）
@@ -49,9 +64,18 @@ int main(){
     int idx = 0, max = 0;
     max = find_max(temps, n, &idx);
     printf("最高溫 %d 度，在第 %d 格\n", max, idx);
+    
     //   超過 30 度（含）的有 3 筆
+    int limit = 30;
+    printf("超過 %d 度 (含) 的有 %d 筆\n", limit, count_over(temps, n, limit));
+
     //   反轉前：23 25 31 28 35 30 26
     //   反轉後：26 30 35 28 31 25 23
+    printf("反轉前：");
+    print_arr(temps, n);
+    printf("反轉後：");
+    reverse(temps, n);
+    print_arr(temps, n);
 
     // 🤔 想一想：
     //   Q1. main 裡 sizeof(temps) 是多少？如果在 find_max 裡面寫 sizeof(arr)，又會是多少？為什麼？
